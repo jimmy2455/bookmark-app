@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>書籤管理</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="toolbar" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">Bookmark Manager</p>
+          <h1 id="app-title">書籤管理</h1>
+        </div>
+        <div class="stats" aria-live="polite">
+          <span id="bookmarkCount">0</span>
+          <span>個書籤</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form class="bookmark-form" id="bookmarkForm">
+          <div class="form-header">
+            <h2 id="formTitle">新增書籤</h2>
+            <button class="secondary-button" id="clearFormButton" type="button">清空</button>
+          </div>
+
+          <label for="titleInput">
+            標題
+            <input id="titleInput" name="title" type="text" placeholder="例如：MDN Web Docs" autocomplete="off" required />
+          </label>
+
+          <label for="urlInput">
+            URL
+            <input
+              id="urlInput"
+              name="url"
+              type="text"
+              inputmode="url"
+              placeholder="https://example.com"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <label for="categoryInput">
+            分類
+            <input id="categoryInput" name="category" type="text" placeholder="例如：學習、工具、工作" autocomplete="off" required />
+          </label>
+
+          <button class="primary-button" id="submitButton" type="submit">加入書籤</button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+
+        <section class="bookmark-panel" aria-labelledby="list-title">
+          <div class="panel-actions">
+            <div>
+              <h2 id="list-title">我的書籤</h2>
+              <p>依分類整理常用連結。</p>
+            </div>
+            <div class="list-controls">
+              <label class="search-label" for="searchInput">
+                搜尋
+                <input id="searchInput" type="search" placeholder="搜尋標題、URL 或分類" autocomplete="off" />
+              </label>
+              <label class="filter-label" for="categoryFilter">
+                分類篩選
+                <select id="categoryFilter">
+                  <option value="all">全部分類</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <h3>尚未建立書籤</h3>
+            <p>輸入標題、URL 和分類後，書籤會出現在這裡。</p>
+          </div>
+
+          <div class="bookmark-list" id="bookmarkList"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
